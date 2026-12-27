@@ -1,4 +1,4 @@
-import data from '../data.js';
+import { points, ranges } from '../data.js';
 
 type Category = string;
 type Script = string;
@@ -13,9 +13,13 @@ function classify(codepoints: Codepoints): Group {
     let category = 'Unknown';
     let script = 'Unknown';
 
-    if (data.has(codepoint)) {
-      const item = data.get(codepoint);
+    const item =
+      points.get(codepoint) ??
+      ranges.find(
+        ([[first, last]]) => first <= codepoint && codepoint <= last
+      )?.[1];
 
+    if (item) {
       category = item.category;
       script = item.script;
     }

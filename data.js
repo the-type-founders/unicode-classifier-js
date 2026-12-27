@@ -1,4 +1,4 @@
-const data = new Map([
+export const points = new Map([
   [
     0,
     {
@@ -85750,20 +85750,6 @@ const data = new Map([
     },
   ],
   [
-    13312,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    19903,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
     19904,
     {
       category: 'So',
@@ -86209,20 +86195,6 @@ const data = new Map([
     {
       category: 'So',
       script: 'Common',
-    },
-  ],
-  [
-    19968,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    40959,
-    {
-      category: 'Lo',
-      script: 'Han',
     },
   ],
   [
@@ -106397,20 +106369,6 @@ const data = new Map([
     {
       category: 'Nd',
       script: 'Meetei_Mayek',
-    },
-  ],
-  [
-    44032,
-    {
-      category: 'Lo',
-      script: 'Hangul',
-    },
-  ],
-  [
-    55203,
-    {
-      category: 'Lo',
-      script: 'Hangul',
     },
   ],
   [
@@ -211918,20 +211876,6 @@ const data = new Map([
     },
   ],
   [
-    94208,
-    {
-      category: 'Lo',
-      script: 'Tangut',
-    },
-  ],
-  [
-    100343,
-    {
-      category: 'Lo',
-      script: 'Tangut',
-    },
-  ],
-  [
     100352,
     {
       category: 'Lo',
@@ -220602,20 +220546,6 @@ const data = new Map([
     {
       category: 'Lo',
       script: 'Khitan_Small_Script',
-    },
-  ],
-  [
-    101632,
-    {
-      category: 'Lo',
-      script: 'Tangut',
-    },
-  ],
-  [
-    101640,
-    {
-      category: 'Lo',
-      script: 'Tangut',
     },
   ],
   [
@@ -274463,90 +274393,6 @@ const data = new Map([
     },
   ],
   [
-    131072,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    173791,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    173824,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    177977,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    177984,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    178205,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    178208,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    183969,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    183984,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    191456,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    191472,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    192093,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
     194560,
     {
       category: 'Lo',
@@ -278341,34 +278187,6 @@ const data = new Map([
     },
   ],
   [
-    196608,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    201546,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    201552,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
-    205743,
-    {
-      category: 'Lo',
-      script: 'Han',
-    },
-  ],
-  [
     917505,
     {
       category: 'Cf',
@@ -280728,4 +280546,96 @@ const data = new Map([
     },
   ],
 ]);
-export default data;
+export const ranges = [
+  [
+    [13312, 19903],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [19968, 40959],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [44032, 55203],
+    {
+      category: 'Lo',
+      script: 'Hangul',
+    },
+  ],
+  [
+    [94208, 100343],
+    {
+      category: 'Lo',
+      script: 'Tangut',
+    },
+  ],
+  [
+    [101632, 101640],
+    {
+      category: 'Lo',
+      script: 'Tangut',
+    },
+  ],
+  [
+    [131072, 173791],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [173824, 177977],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [177984, 178205],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [178208, 183969],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [183984, 191456],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [191472, 192093],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [196608, 201546],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+  [
+    [201552, 205743],
+    {
+      category: 'Lo',
+      script: 'Han',
+    },
+  ],
+];

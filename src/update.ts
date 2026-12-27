@@ -9,17 +9,31 @@ async function unicode() {
     `https://www.unicode.org/Public/${UNICODE_VERSION}/ucd/UnicodeData.txt`
   );
 
-  const text = await response.text();
-  const rows = text.split('\n');
-  const records = [];
+  return parse(await response.text());
+}
 
-  for (const row of rows) {
-    const [codepoint, _, category] = row.split(';');
+// A large block is given by two rows, which are its first and last codepoints
+// with names ending in "First>" and "Last>", and all codepoints in between have
+// the same category. Such a block is kept as the two codepoints.
+function parse(text: string) {
+  const records: { codepoint: number | [number, number]; category: string }[] =
+    [];
+  let first: number | undefined;
+
+  for (const row of text.split('\n')) {
+    const [value, name, category] = row.split(';');
+    const last = parseInt(value, 16);
+
+    if (name?.endsWith(', First>')) {
+      first = last;
+      continue;
+    }
 
     records.push({
-      codepoint: parseInt(codepoint, 16),
+      codepoint: first === undefined ? last : [first, last],
       category: (category || '').trim(),
     });
+    first = undefined;
   }
 
   return records;
@@ -71,22 +85,37 @@ async function scripts() {
   return map;
 }
 
+// The data are the points, which are the codepoints given one by one, and the
+// ranges, which are the blocks given by their first and last codepoints.
 async function main() {
   const unicodeData = await unicode();
   const scriptsData = await scripts();
-  const results = [];
+  const points = [];
+  const ranges = [];
 
   for (const { codepoint, category } of unicodeData) {
-    if (scriptsData.has(codepoint)) {
-      const script = scriptsData.get(codepoint);
-      results.push([codepoint, { category, script }]);
+    const [first, last] = [codepoint].flat();
+    const script = scriptsData.get(first);
+
+    if (script === undefined) continue;
+
+    // A block is of one script.
+    for (let other = first; other <= (last ?? first); other++) {
+      if (scriptsData.get(other) !== script) {
+        throw new Error(`the block at ${first} has more than one script`);
+      }
     }
+
+    (last === undefined ? points : ranges).push([
+      codepoint,
+      { category, script },
+    ]);
   }
 
   await writeFile(
     './data.js',
-    `const data = new Map(${JSON.stringify(results, null, 2)});
-export default data;`
+    `export const points = new Map(${JSON.stringify(points, null, 2)});
+export const ranges = ${JSON.stringify(ranges, null, 2)};`
   );
 }
 
